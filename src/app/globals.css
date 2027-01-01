@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-cormorant), "Georgia", "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-devanagari: var(--font-devanagari-face), "Kohinoor Devanagari", serif;
+
+  /* Editorial Heritage Palette inspired by Gyan Bhawan & Vidya Bharati Crest */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-deep: var(--surface-deep);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-maroon-soft: var(--maroon-soft);
+  --color-saffron: var(--saffron);
+  --color-saffron-soft: var(--saffron-soft);
+  --color-ink: var(--ink);
+  --color-ink-slate: var(--ink-slate);
+  --color-ivory: var(--ivory);
+
+  --shadow-editorial: 0 24px 60px -24px rgba(34, 24, 20, 0.16), 0 4px 16px -8px rgba(34, 24, 20, 0.06);
+  --shadow-card: 0 10px 30px -16px rgba(34, 24, 20, 0.12), 0 2px 6px -2px rgba(34, 24, 20, 0.04);
+  --shadow-soft: 0 2px 12px -4px rgba(34, 24, 20, 0.06);
+}
+
+:root {
+  /* Warm Vellum / Sandstone Paper Surfaces */
+  --background: #FBF8F3;
+  --surface: #F4EDE2;
+  --surface-deep: #ECE2D2;
+  --card: #FFFEFC;
+  --ivory: #F8F3EB;
+
+  /* Archival Ink */
+  --foreground: #1C1816;
+  --ink: #171412;
+  --ink-slate: #1E293B;
+  --muted-foreground: #5C534A;
+
+  /* Fine Rules */
+  --border: #E5DAC9;
+  --border-strong: #D3C3AB;
+
+  /* Heritage Sindoor / Maroon (echoing Gyan Bhawan plaque & crest core) */
+  --maroon: #6E1F1A;
+  --maroon-deep: #4A1411;
+  --maroon-soft: #F7ECEA;
+
+  /* Burnished Diya-Saffron / Antique Brass */
+  --saffron: #C87B1B;
+  --saffron-soft: #FBF1DF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(200, 123, 27, 0.22);
+    color: #4A1411;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-devanagari {
+    font-family: var(--font-devanagari);
+  }
+
+  .editorial-container {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .editorial-container {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .editorial-container {
+      padding-inline: 3rem;
+    }
+  }
+
+  .paper-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  @keyframes subtle-pan {
+    0% {
+      transform: scale(1.02) translate3d(0, 0, 0);
+    }
+    100% {
+      transform: scale(1.08) translate3d(-0.8%, -0.6%, 0);
+    }
+  }
+
+  .animate-hero-pan {
+    animation: subtle-pan 22s ease-out infinite alternate;
+  }
+
+  /* Magic UI: infinite hairline marquee */
+  @keyframes marquee-scroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .animate-marquee-scroll {
+    animation: marquee-scroll var(--marquee-duration, 38s) linear infinite;
+  }
+
+  /* Magic UI: Border Beam rotation */
+  @keyframes border-beam-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-border-beam {
+    animation: border-beam-spin var(--beam-duration, 9s) linear infinite;
+  }
+
+  /* React Bits: Shiny Text metallic sweep */
+  @keyframes shiny-sweep {
+    0% {
+      background-position: 180% center;
+    }
+    100% {
+      background-position: -80% center;
+    }
+  }
+
+  .animate-shiny-text {
+    background-size: 260% 100%;
+    animation: shiny-sweep 7s ease-in-out infinite;
+  }
+
+  /* Aceternity: subtle warm diya-gold aurora drift */
+  @keyframes aurora-warm-drift {
+    0%, 100% {
+      transform: translate3d(-3%, -2%, 0) scale(1.02);
+    }
+    50% {
+      transform: translate3d(4%, 3%, 0) scale(1.1);
+    }
+  }
+
+  .animate-aurora-warm {
+    animation: aurora-warm-drift 26s ease-in-out infinite;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
