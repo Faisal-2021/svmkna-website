@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-cormorant), "Georgia", "Times New Roman", serif;
+  --font-display: var(--font-playfair), "Georgia", "Times New Roman", serif;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-devanagari: var(--font-devanagari-face), "Kohinoor Devanagari", serif;
 
@@ -88,10 +88,28 @@
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.015em;
   }
 
   .font-devanagari {
     font-family: var(--font-devanagari);
+  }
+
+  /* Al-Falah inspired burnished gold editorial text gradient (tuned to SVM palette) */
+  .text-gradient-gold {
+    background: linear-gradient(125deg, #9C5A0D 0%, #C87B1B 48%, #7F1D1D 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.08em;
+  }
+
+  .text-gradient-gold-light {
+    background: linear-gradient(120deg, #F6DDA9 0%, #E6B87A 55%, #D99B4E 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.08em;
   }
 
   .editorial-container {

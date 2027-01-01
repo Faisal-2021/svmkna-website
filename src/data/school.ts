@@ -39,9 +39,138 @@ export const NAV_LINKS = [
   { label: "Facilities", href: "#facilities" },
   { label: "Leadership", href: "#leadership" },
   { label: "Gallery", href: "#gallery" },
-  { label: "Disclosures", href: "#disclosure" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ] as const;
+
+export type NavDropdownChild = {
+  label: string;
+  href: string;
+  description: string;
+  icon:
+    | "school"
+    | "users"
+    | "award"
+    | "book"
+    | "flask"
+    | "images"
+    | "shield"
+    | "bell"
+    | "file"
+    | "help"
+    | "phone";
+};
+
+export type NavMenuItem =
+  | { kind: "link"; label: string; href: string }
+  | { kind: "group"; label: string; children: readonly NavDropdownChild[] };
+
+export const NAV_MENU: readonly NavMenuItem[] = [
+  { kind: "link", label: "Home", href: "#top" },
+  {
+    kind: "group",
+    label: "About",
+    children: [
+      {
+        label: "About School",
+        href: "#about",
+        description: "Our story, vision & mission",
+        icon: "school",
+      },
+      {
+        label: "School Management",
+        href: "#leadership",
+        description: "Leaders & official desk messages",
+        icon: "users",
+      },
+      {
+        label: "Verified Milestones",
+        href: "#academics",
+        description: "SAFAL exams, digital council & sports",
+        icon: "award",
+      },
+    ],
+  },
+  {
+    kind: "group",
+    label: "Academics",
+    children: [
+      {
+        label: "Curriculum & Pedagogy",
+        href: "#academics",
+        description: "NEP-aligned smart learning approach",
+        icon: "book",
+      },
+      {
+        label: "Top Performers (X & XII)",
+        href: "#toppers",
+        description: "CBSE board toppers & 90%+ achievers",
+        icon: "award",
+      },
+      {
+        label: "Labs & Library",
+        href: "#facilities",
+        description: "8 laboratories & quiet reading zone",
+        icon: "flask",
+      },
+      {
+        label: "Campus Gallery",
+        href: "#gallery",
+        description: "Moments from labs, stage & sports",
+        icon: "images",
+      },
+    ],
+  },
+  {
+    kind: "group",
+    label: "Campus",
+    children: [
+      {
+        label: "Facilities & Safety",
+        href: "#facilities",
+        description: "Sports, music, buses & 24×7 CCTV",
+        icon: "shield",
+      },
+      {
+        label: "Notice Board",
+        href: "#notices",
+        description: "Circulars, exams & announcements",
+        icon: "bell",
+      },
+      {
+        label: "Official Documents",
+        href: "#notices",
+        description: "Prospectus, forms & fee sheet",
+        icon: "file",
+      },
+    ],
+  },
+  {
+    kind: "group",
+    label: "Info",
+    children: [
+      {
+        label: "School Prospectus",
+        href: "/downloads/school-prospectus.pdf",
+        description: "Download overview PDF (2.3 MB)",
+        icon: "file",
+      },
+      {
+        label: "Frequently Asked",
+        href: "#faq",
+        description: "Common questions from parents",
+        icon: "help",
+      },
+      {
+        label: "Contact & Visit",
+        href: "#contact",
+        description: "Address, phone & online enquiry",
+        icon: "phone",
+      },
+    ],
+  },
+  { kind: "link", label: "Contact", href: "#contact" },
+];
 
 export const PHILOSOPHY = {
   welcome: [
@@ -129,7 +258,15 @@ export const NOTICES = [
   },
 ] as const;
 
-export const DOWNLOADS = [
+export type DownloadDoc = {
+  title: string;
+  description: string;
+  format: string;
+  href: string;
+  downloadName?: string;
+};
+
+export const DOWNLOADS: readonly DownloadDoc[] = [
   {
     title: "Admission Form",
     description: "Request the latest admission form to apply for the upcoming session.",
@@ -138,9 +275,10 @@ export const DOWNLOADS = [
   },
   {
     title: "School Prospectus",
-    description: "Information about our curriculum, facilities, and achievements.",
-    format: "Office Copy",
-    href: "#contact",
+    description: "Curriculum, facilities, campus life, and school overview (2.3 MB PDF).",
+    format: "PDF",
+    href: "/downloads/school-prospectus.pdf",
+    downloadName: "SVM-Agra-School-Prospectus.pdf",
   },
   {
     title: "Fee Structure",
@@ -166,7 +304,7 @@ export const DOWNLOADS = [
     format: "Office Copy",
     href: "#contact",
   },
-] as const;
+];
 
 export const FAQS = [
   {
@@ -192,12 +330,12 @@ export const FAQS = [
   {
     question: "What faculty and student wellness support does the school provide?",
     answer:
-      "As published in the school’s Mandatory Public Disclosure, there are 62 teachers in total (19 PGT and 43 TGT) with a teachers-to-section ratio of 1:3, along with a dedicated Counsellor & Wellness Teacher (Mr. Manoj Yadav), remedial sessions, and regular parent-teacher meetings.",
+      "There are 62 teachers in total (19 PGT and 43 TGT) with a teachers-to-section ratio of 1:3, along with a dedicated Counsellor & Wellness Teacher (Mr. Manoj Yadav), remedial sessions, and regular parent-teacher meetings.",
   },
   {
     question: "How can parents obtain the Admission Form, Prospectus, or Fee Structure?",
     answer:
-      "Contact the school office directly by phone (+91 7466995311), WhatsApp, email (svmknagra@yahoo.in), or the online enquiry form below to request the latest official PDF copies of the Admission Form, Prospectus, Fee Structure, Academic Calendar, Event Brochure, or School Handbook.",
+      "You can download the School Prospectus directly from the Official Documents section above. For the latest copies of the Admission Form, Fee Structure, Academic Calendar, Event Brochure, or School Handbook, contact the school office at +91 7466995311, WhatsApp, email (svmknagra@yahoo.in), or the online enquiry form below.",
   },
 ] as const;
 
@@ -489,28 +627,64 @@ export const GALLERY_ITEMS: Array<{
   },
 ];
 
-export const MPD_ROWS = [
-  { sl: "01", info: "Name of the School", value: "Saraswati Vidya Mandir Senior Secondary School" },
-  { sl: "02", info: "Affiliation No.", value: "2130136" },
-  { sl: "03", info: "School Code", value: "60057" },
-  { sl: "04", info: "Complete Address with PIN Code", value: "D-1, Kamla Nagar, Agra - 282004" },
-  { sl: "05", info: "Principal Name (MPD Record)", value: "Mr. Amit Chaturvedi" },
-  { sl: "06", info: "Principal Qualification", value: "M.A., B.Ed." },
-  { sl: "07", info: "School Email ID", value: "svmknagra@yahoo.in" },
-  { sl: "08", info: "Contact Details", value: "+91-7466995311" },
-  { sl: "09", info: "Total No. of Teachers", value: "62" },
-  { sl: "10", info: "PGT (Post Graduate Teachers)", value: "19" },
-  { sl: "11", info: "TGT (Trained Graduate Teachers)", value: "43" },
-  { sl: "12", info: "Teachers : Section Ratio", value: "1:3" },
-  { sl: "13", info: "Counsellor & Wellness Teacher", value: "Mr. Manoj Yadav" },
-  { sl: "14", info: "Details of Special Educator", value: "Not listed on portal" },
-  { sl: "15", info: "Total Campus Area (sq. mtr.)", value: "8,541" },
-  { sl: "16", info: "Classrooms (No. & Size in sq. mtr.)", value: "Not listed on portal" },
-  { sl: "17", info: "Laboratories incl. Computer Labs (No. & Size)", value: "8 & 75 sq. mtr." },
-  { sl: "18", info: "Internet Facility", value: "Yes" },
-  { sl: "19", info: "No. of Girls Toilets", value: "10" },
-  { sl: "20", info: "No. of Boys Toilets", value: "45" },
-] as const;
+export type TopPerformer = {
+  rank: number;
+  name: string;
+  percentage: string;
+  numeric: number;
+  image: string;
+};
+
+export type TopPerformerGroup = {
+  id: "xii" | "x";
+  tabLabel: string;
+  boardLabel: string;
+  highest: string;
+  ninetyPlusCount: number;
+  summary: string;
+  students: readonly TopPerformer[];
+};
+
+export const TOP_PERFORMERS: readonly TopPerformerGroup[] = [
+  {
+    id: "xii",
+    tabLabel: "Class XII",
+    boardLabel: "Class XII · CBSE Board",
+    highest: "98.2%",
+    ninetyPlusCount: 23,
+    summary: "23 students scored 90% and above as published in the official 2026–27 Prospectus.",
+    students: [
+      { rank: 1, name: "Divyanshu Singh", percentage: "98.2%", numeric: 98.2, image: "/images/toppers/xii-1-divyanshu-singh.jpg" },
+      { rank: 2, name: "Kartik Agarwal", percentage: "98.0%", numeric: 98.0, image: "/images/toppers/xii-2-kartik-agarwal.jpg" },
+      { rank: 3, name: "Krishna Maheshwari", percentage: "97.0%", numeric: 97.0, image: "/images/toppers/xii-3-krishna-maheshwari.jpg" },
+      { rank: 4, name: "Harsh Deshwal", percentage: "97.0%", numeric: 97.0, image: "/images/toppers/xii-4-harsh-deshwal.jpg" },
+      { rank: 5, name: "Abhay Gupta", percentage: "96.6%", numeric: 96.6, image: "/images/toppers/xii-5-abhay-gupta.jpg" },
+      { rank: 6, name: "Kartik Agarwal", percentage: "95.2%", numeric: 95.2, image: "/images/toppers/xii-6-kartik-agarwal-2.jpg" },
+      { rank: 7, name: "Priyanshu Sheri", percentage: "94.0%", numeric: 94.0, image: "/images/toppers/xii-7-priyanshu-sheri.jpg" },
+      { rank: 8, name: "Sahil Lakhani", percentage: "93.0%", numeric: 93.0, image: "/images/toppers/xii-8-sahil-lakhani.jpg" },
+      { rank: 9, name: "Vivek Singh", percentage: "92.6%", numeric: 92.6, image: "/images/toppers/xii-9-vivek-singh.jpg" },
+    ],
+  },
+  {
+    id: "x",
+    tabLabel: "Class X",
+    boardLabel: "Class X · CBSE Board",
+    highest: "97.6%",
+    ninetyPlusCount: 31,
+    summary: "31 students scored 90% and above as published in the official 2026–27 Prospectus.",
+    students: [
+      { rank: 1, name: "Keshav Agarwal", percentage: "97.6%", numeric: 97.6, image: "/images/toppers/x-1-keshav-agarwal.jpg" },
+      { rank: 2, name: "Aditya Kushwah", percentage: "97.2%", numeric: 97.2, image: "/images/toppers/x-2-aditya-kushwah.jpg" },
+      { rank: 3, name: "Anant Agarwal", percentage: "96.6%", numeric: 96.6, image: "/images/toppers/x-3-anant-agarwal.jpg" },
+      { rank: 4, name: "Ayush Agarwal", percentage: "96.0%", numeric: 96.0, image: "/images/toppers/x-4-ayush-agarwal.jpg" },
+      { rank: 5, name: "Shivam Yadav", percentage: "95.0%", numeric: 95.0, image: "/images/toppers/x-5-shivam-yadav.jpg" },
+      { rank: 6, name: "Garvit Singh", percentage: "94.6%", numeric: 94.6, image: "/images/toppers/x-6-garvit-singh.jpg" },
+      { rank: 7, name: "Himanshu Nigam", percentage: "94.4%", numeric: 94.4, image: "/images/toppers/x-7-himanshu-nigam.jpg" },
+      { rank: 8, name: "Gopal Diwakar", percentage: "93.8%", numeric: 93.8, image: "/images/toppers/x-8-gopal-diwakar.jpg" },
+      { rank: 9, name: "Varun Kushwah", percentage: "93.8%", numeric: 93.8, image: "/images/toppers/x-9-varun-kushwah.jpg" },
+    ],
+  },
+];
 
 export const CLASS_OPTIONS = [
   "LKG",

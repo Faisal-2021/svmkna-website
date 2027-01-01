@@ -4,10 +4,10 @@ import { CredentialStrip } from "@/components/CredentialStrip";
 import { AboutPhilosophy } from "@/components/AboutPhilosophy";
 import { NoticeBoard } from "@/components/NoticeBoard";
 import { AcademicExcellence } from "@/components/AcademicExcellence";
+import { TopPerformers } from "@/components/TopPerformers";
 import { CampusFacilities } from "@/components/CampusFacilities";
 import { LeadershipSection } from "@/components/LeadershipSection";
 import { GallerySection } from "@/components/GallerySection";
-import { MandatoryDisclosure } from "@/components/MandatoryDisclosure";
 import { FaqSection } from "@/components/FaqSection";
 import { AdmissionsContact } from "@/components/AdmissionsContact";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -21,13 +21,13 @@ export default function HomePage() {
         <HeroSection />
         <CredentialStrip />
         <AboutPhilosophy />
-        <NoticeBoard />
+        <TopPerformers />
         <AcademicExcellence />
         <CampusFacilities />
         <LeadershipSection />
         <GallerySection />
-        <MandatoryDisclosure />
         <FaqSection />
+        <NoticeBoard />
         <AdmissionsContact />
       </main>
       <SiteFooter />

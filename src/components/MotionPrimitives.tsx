@@ -130,7 +130,7 @@ export function StatCounter({
 }
 
 /**
- * Eyebrow label in classic editorial style — crisp small-caps with fine brass rule.
+ * Eyebrow pill badge — blends Al-Falah's refined pill indicator with SVM's warm brass heritage.
  */
 export function Eyebrow({
   children,
@@ -144,14 +144,19 @@ export function Eyebrow({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em]",
-        light ? "text-[#E6B87A]" : "text-maroon",
+        "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em]",
+        light
+          ? "border-[#E6B87A]/30 bg-white/[0.06] text-[#F1C98B] backdrop-blur-xs"
+          : "border-saffron/30 bg-saffron-soft/80 text-maroon-deep",
         className,
       )}
     >
       <span
         aria-hidden="true"
-        className={cn("h-px w-8", light ? "bg-[#E6B87A]/70" : "bg-saffron")}
+        className={cn(
+          "h-1.5 w-1.5 rounded-full",
+          light ? "bg-[#F0C684]" : "bg-saffron",
+        )}
       />
       <span>{children}</span>
     </div>

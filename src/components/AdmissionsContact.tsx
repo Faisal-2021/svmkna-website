@@ -11,7 +11,7 @@ import {
   Send,
 } from "lucide-react";
 import { CLASS_OPTIONS, SCHOOL } from "@/data/school";
-import { EditorialHeading, Eyebrow, Reveal } from "@/components/MotionPrimitives";
+import { Eyebrow, Reveal } from "@/components/MotionPrimitives";
 import { BorderBeam, WarmAurora } from "@/components/ui/effects";
 
 interface FormState {
@@ -68,11 +68,12 @@ export function AdmissionsContact() {
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
               <Eyebrow light>Admissions &amp; Contact</Eyebrow>
-              <EditorialHeading
-                as="h2"
-                text="Begin your child’s journey with SVM Agra."
-                className="mt-4 font-display text-4xl font-semibold leading-[1.06] text-white sm:text-5xl"
-              />
+              <Reveal delay={0.05}>
+                <h2 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.1rem)] font-semibold leading-[1.09] text-white">
+                  Begin your child&rsquo;s journey with{" "}
+                  <span className="italic text-gradient-gold-light">SVM Agra.</span>
+                </h2>
+              </Reveal>
               <p className="mt-5 text-[0.95rem] leading-[1.75] text-[#EFE3D2]/82">
                 Share your enquiry using the form, or reach our school office directly by phone,
                 WhatsApp, or email for admission details, campus visits, and transport routes.

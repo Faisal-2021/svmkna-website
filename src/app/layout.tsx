@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Noto_Serif_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
+import { Noto_Serif_Devanagari, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { SCHOOL } from "@/data/school";
 import "./globals.css";
 
@@ -22,11 +22,11 @@ const schoolJsonLd = {
   },
 };
 
-const cormorant = Cormorant_Garamond({
+const playfair = Playfair_Display({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -77,7 +77,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} ${devanagari.variable}`}
+      className={`${playfair.variable} ${jakarta.variable} ${devanagari.variable}`}
     >
       <body className="bg-background font-sans text-foreground antialiased selection:bg-saffron/25 selection:text-maroon">
         <script

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, FileText, MapPin } from "lucide-react";
+import { ArrowRight, Download, MapPin } from "lucide-react";
 import { SCHOOL } from "@/data/school";
 import { BorderBeam, ShinyText } from "@/components/ui/effects";
 
@@ -62,11 +62,18 @@ export function HeroSection() {
               initial={reduce ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 font-display text-[clamp(2.25rem,5.5vw,5.15rem)] font-semibold leading-[1.04] tracking-[-0.015em] text-[#FFFCF7]"
+              className="mt-5 font-display text-[clamp(2.15rem,5.2vw,4.75rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-[#FFFCF7]"
             >
-              Empowering Students{" "}
-              <span className="italic font-medium">
-                <ShinyText>for Excellence &amp; Character.</ShinyText>
+              Empowering Students for{" "}
+              <span className="relative inline-block">
+                <span className="relative z-10">Excellence</span>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-[-0.06em] bottom-[0.06em] -z-0 h-[0.26em] -rotate-1 rounded-sm bg-[#C87B1B]/60"
+                />
+              </span>{" "}
+              <span className="font-medium italic">
+                <ShinyText>&amp; Character.</ShinyText>
               </span>
             </motion.h1>
 
@@ -98,11 +105,12 @@ export function HeroSection() {
                 />
               </a>
               <a
-                href="#disclosure"
+                href="/downloads/school-prospectus.pdf"
+                download="SVM-Agra-School-Prospectus.pdf"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#F5EBDC]/35 bg-[#1C1210]/40 px-6 py-3.5 text-sm font-medium tracking-wide text-[#FFFCF7] backdrop-blur-xs transition-colors hover:border-[#E6B87A]/70 hover:bg-[#1C1210]/65 sm:w-auto"
               >
-                <FileText className="h-4 w-4 text-[#E6B87A]" aria-hidden="true" />
-                Mandatory Disclosure
+                <Download className="h-4 w-4 text-[#E6B87A]" aria-hidden="true" />
+                Download Prospectus
               </a>
             </motion.div>
 

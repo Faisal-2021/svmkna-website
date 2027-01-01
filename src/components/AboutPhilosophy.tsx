@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check } from "lucide-react";
 import { PHILOSOPHY } from "@/data/school";
-import { EditorialHeading, Eyebrow, Reveal } from "@/components/MotionPrimitives";
+import { Eyebrow, Reveal } from "@/components/MotionPrimitives";
 
 type TabId = "vision" | "mission";
 
@@ -19,11 +19,12 @@ export function AboutPhilosophy() {
           {/* Left Narrative & Vision/Mission Tabs */}
           <div className="lg:col-span-6">
             <Eyebrow>About Our School</Eyebrow>
-            <EditorialHeading
-              as="h2"
-              text="Rooted in Indian values. Built for a changing world."
-              className="mt-5 font-display text-4xl font-semibold leading-[1.08] text-ink sm:text-5xl"
-            />
+            <Reveal delay={0.05}>
+              <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.15rem)] font-semibold leading-[1.1] text-ink">
+                Rooted in Indian values. Built for a{" "}
+                <span className="italic text-gradient-gold">changing world.</span>
+              </h2>
+            </Reveal>
 
             <Reveal delay={0.1} className="mt-6 space-y-4 text-[0.975rem] leading-[1.78] text-muted-foreground">
               {PHILOSOPHY.welcome.map((p) => (

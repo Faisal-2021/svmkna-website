@@ -1,6 +1,6 @@
 import { Award, Cpu, MonitorPlay, Users } from "lucide-react";
 import { ACHIEVEMENTS, PHILOSOPHY } from "@/data/school";
-import { EditorialHeading, Eyebrow, Reveal } from "@/components/MotionPrimitives";
+import { Eyebrow, Reveal } from "@/components/MotionPrimitives";
 import { SpotlightCard } from "@/components/ui/effects";
 
 const PILLAR_ICONS = [MonitorPlay, Users, Award, Cpu];
@@ -13,11 +13,12 @@ export function AcademicExcellence() {
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Eyebrow>Academic Excellence</Eyebrow>
-            <EditorialHeading
-              as="h2"
-              text="A strong, NEP-aligned curriculum built for conceptual mastery."
-              className="mt-4 font-display text-4xl font-semibold leading-[1.07] text-ink sm:text-5xl"
-            />
+            <Reveal delay={0.05}>
+              <h2 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.1rem)] font-semibold leading-[1.1] text-ink">
+                A strong, NEP-aligned curriculum built for{" "}
+                <span className="italic text-gradient-gold">conceptual mastery.</span>
+              </h2>
+            </Reveal>
           </div>
           <p className="text-[0.95rem] leading-[1.75] text-muted-foreground lg:col-span-5">
             From early literacy and coding exposure to senior secondary sciences and practical

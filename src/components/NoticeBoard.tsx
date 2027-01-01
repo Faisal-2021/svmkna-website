@@ -1,6 +1,6 @@
-import { ArrowRight, Bell, FileText, FolderOpen } from "lucide-react";
+import { ArrowRight, Bell, Download, FileText, FolderOpen } from "lucide-react";
 import { DOWNLOADS, NOTICES, SCHOOL } from "@/data/school";
-import { EditorialHeading, Eyebrow, Reveal } from "@/components/MotionPrimitives";
+import { Eyebrow, Reveal } from "@/components/MotionPrimitives";
 import { SpotlightCard, TracingBeam } from "@/components/ui/effects";
 
 export function NoticeBoard() {
@@ -13,11 +13,12 @@ export function NoticeBoard() {
         <div className="flex flex-col justify-between gap-6 border-b border-border-strong/70 pb-8 lg:flex-row lg:items-end">
           <div className="min-w-0">
             <Eyebrow>Notice Board &amp; Resources</Eyebrow>
-            <EditorialHeading
-              as="h2"
-              text="Important notices & parent downloads"
-              className="mt-4 font-display text-[clamp(2rem,4.5vw,3.1rem)] font-semibold leading-[1.08] text-ink"
-            />
+            <Reveal delay={0.05}>
+              <h2 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.05rem)] font-semibold leading-[1.1] text-ink">
+                Important notices &amp;{" "}
+                <span className="italic text-gradient-gold">parent downloads</span>
+              </h2>
+            </Reveal>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2.5 sm:gap-3">
             <a
@@ -90,43 +91,77 @@ export function NoticeBoard() {
                 <FolderOpen className="h-3.5 w-3.5 text-saffron" aria-hidden="true" />
                 <span>Official Documents</span>
               </div>
-              <span className="text-[11px] text-muted-foreground">Available on request</span>
+              <span className="text-[11px] text-muted-foreground">Prospectus PDF &amp; office copies</span>
             </div>
 
             <Reveal delay={0.1} className="mt-5 grid gap-3 sm:grid-cols-2">
-              {DOWNLOADS.map((doc) => (
-                <SpotlightCard
-                  key={doc.title}
-                  spotlightColor="rgba(200, 123, 27, 0.13)"
-                  className="h-full rounded-sm border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-maroon/40 hover:shadow-card"
-                >
-                  <a href={doc.href} className="group flex h-full flex-col justify-between p-5">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="grid h-9 w-9 place-items-center rounded-sm bg-saffron-soft text-maroon transition-colors group-hover:bg-maroon group-hover:text-white">
-                          <FileText className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                          {doc.format}
-                        </span>
+              {DOWNLOADS.map((doc) => {
+                const isDownload = Boolean(doc.downloadName);
+                return (
+                  <SpotlightCard
+                    key={doc.title}
+                    spotlightColor="rgba(200, 123, 27, 0.13)"
+                    className={
+                      isDownload
+                        ? "h-full rounded-sm border border-maroon/35 bg-card shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-maroon hover:shadow-card"
+                        : "h-full rounded-sm border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-maroon/40 hover:shadow-card"
+                    }
+                  >
+                    <a
+                      href={doc.href}
+                      download={doc.downloadName}
+                      className="group flex h-full flex-col justify-between p-5"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={
+                              isDownload
+                                ? "grid h-9 w-9 place-items-center rounded-sm bg-maroon text-white transition-colors group-hover:bg-maroon-deep"
+                                : "grid h-9 w-9 place-items-center rounded-sm bg-saffron-soft text-maroon transition-colors group-hover:bg-maroon group-hover:text-white"
+                            }
+                          >
+                            {isDownload ? (
+                              <Download className="h-4 w-4" aria-hidden="true" />
+                            ) : (
+                              <FileText className="h-4 w-4" aria-hidden="true" />
+                            )}
+                          </span>
+                          <span
+                            className={
+                              isDownload
+                                ? "rounded-full bg-saffron-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-maroon-deep"
+                                : "text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground"
+                            }
+                          >
+                            {doc.format}
+                          </span>
+                        </div>
+                        <h3 className="mt-4 font-display text-xl font-semibold text-ink">
+                          {doc.title}
+                        </h3>
+                        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                          {doc.description}
+                        </p>
                       </div>
-                      <h3 className="mt-4 font-display text-xl font-semibold text-ink">
-                        {doc.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                        {doc.description}
-                      </p>
-                    </div>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-maroon">
-                      Request Copy
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </a>
-                </SpotlightCard>
-              ))}
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-maroon">
+                        {isDownload ? "Download PDF" : "Request Copy"}
+                        {isDownload ? (
+                          <Download
+                            className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <ArrowRight
+                            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </span>
+                    </a>
+                  </SpotlightCard>
+                );
+              })}
             </Reveal>
           </div>
         </div>

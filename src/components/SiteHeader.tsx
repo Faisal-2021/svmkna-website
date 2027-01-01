@@ -1,29 +1,76 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "motion/react";
-import { LogIn, Mail, MapPin, Menu, Phone, X } from "lucide-react";
-import { NAV_LINKS, SCHOOL } from "@/data/school";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import {
+  Award,
+  Bell,
+  BookOpen,
+  ChevronDown,
+  FileText,
+  FlaskConical,
+  HelpCircle,
+  Images,
+  LogIn,
+  Mail,
+  MapPin,
+  Menu,
+  Phone,
+  School,
+  ShieldCheck,
+  Users,
+  X,
+} from "lucide-react";
+import { NAV_MENU, SCHOOL, type NavDropdownChild, type NavMenuItem } from "@/data/school";
 import { ScrollProgress } from "@/components/ui/effects";
 import { cn } from "@/lib/utils";
+
+const ICON_MAP: Record<NavDropdownChild["icon"], typeof School> = {
+  school: School,
+  users: Users,
+  award: Award,
+  book: BookOpen,
+  flask: FlaskConical,
+  images: Images,
+  shield: ShieldCheck,
+  bell: Bell,
+  file: FileText,
+  help: HelpCircle,
+  phone: Phone,
+};
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 48);
   });
 
+  // Close dropdowns/drawer on Escape or outside click
   useEffect(() => {
-    if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        setOpenGroup(null);
+      }
+    };
+    const onClickOutside = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setOpenGroup(null);
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [mobileOpen]);
+    document.addEventListener("mousedown", onClickOutside);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClickOutside);
+    };
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -32,9 +79,29 @@ export function SiteHeader() {
     };
   }, [mobileOpen]);
 
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  const handleGroupEnter = (label: string) => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setOpenGroup(label);
+  };
+
+  const handleGroupLeave = () => {
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpenGroup(null);
+    }, 120);
+  };
+
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[100]">
+      <header ref={headerRef} className="fixed inset-x-0 top-0 z-[100]">
         {/* Top institutional credential bar — collapses softly on scroll */}
         <div
           className={cn(
@@ -86,13 +153,13 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {/* Main navigation bar */}
+        {/* Main navigation bar — enhanced Al-Falah multi-link dropdown style */}
         <div
           className={cn(
             "transition-all duration-300",
             scrolled
               ? "border-b border-border bg-background/95 shadow-soft backdrop-blur-md"
-              : "border-b border-white/12 bg-gradient-to-b from-[#171210]/80 to-[#171210]/35 backdrop-blur-sm",
+              : "border-b border-white/12 bg-gradient-to-b from-[#171210]/82 to-[#171210]/38 backdrop-blur-sm",
           )}
         >
           <div className="editorial-container flex h-[4.5rem] items-center justify-between gap-3 lg:h-20 lg:gap-4">
@@ -101,12 +168,16 @@ export function SiteHeader() {
               <img
                 src={SCHOOL.logo}
                 alt="Saraswati Vidya Mandir Vidya Bharati emblem"
+                width={36}
+                height={52}
+                loading="eager"
+                decoding="sync"
                 className="h-11 w-auto shrink-0 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-12 xl:h-13"
               />
               <div className="min-w-0 leading-tight">
                 <span
                   className={cn(
-                    "block truncate font-display text-[1.08rem] font-semibold tracking-tight transition-colors sm:text-[1.275rem] lg:text-[1.2rem] xl:text-[1.42rem]",
+                    "block truncate font-display text-[1.06rem] font-semibold tracking-tight transition-colors sm:text-[1.22rem] lg:text-[1.2rem] xl:text-[1.35rem]",
                     scrolled ? "text-maroon-deep" : "text-white",
                   )}
                 >
@@ -124,25 +195,115 @@ export function SiteHeader() {
               </div>
             </a>
 
-            {/* Desktop Nav */}
+            {/* Desktop Multi-Link Dropdown Navigation */}
             <nav
               aria-label="Primary navigation"
-              className="hidden shrink-0 items-center gap-0.5 lg:flex xl:gap-1.5"
+              className="hidden shrink-0 items-center gap-0.5 lg:flex xl:gap-1"
             >
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "whitespace-nowrap rounded-full px-2.5 py-2 text-[12.5px] font-medium tracking-wide transition-colors xl:px-3 xl:text-[13px]",
-                    scrolled
-                      ? "text-foreground/80 hover:bg-surface hover:text-maroon"
-                      : "text-white/90 hover:bg-white/10 hover:text-white",
-                  )}
-                >
-                  {link.label}
-                </a>
-              ))}
+              {NAV_MENU.map((item) => {
+                if (item.kind === "link") {
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setOpenGroup(null)}
+                      className={cn(
+                        "whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium tracking-wide transition-colors xl:px-3.5",
+                        scrolled
+                          ? "text-foreground/80 hover:bg-surface hover:text-maroon"
+                          : "text-white/90 hover:bg-white/10 hover:text-white",
+                      )}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                }
+
+                const isOpen = openGroup === item.label;
+                return (
+                  <div
+                    key={item.label}
+                    className="relative"
+                    onMouseEnter={() => handleGroupEnter(item.label)}
+                    onMouseLeave={handleGroupLeave}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenGroup(isOpen ? null : item.label)}
+                      aria-expanded={isOpen}
+                      aria-haspopup="true"
+                      className={cn(
+                        "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium tracking-wide transition-colors xl:px-3.5",
+                        isOpen
+                          ? scrolled
+                            ? "bg-surface text-maroon"
+                            : "bg-white/12 text-[#F5D095]"
+                          : scrolled
+                            ? "text-foreground/80 hover:bg-surface hover:text-maroon"
+                            : "text-white/90 hover:bg-white/10 hover:text-white",
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={cn(
+                          "h-3.5 w-3.5 opacity-75 transition-transform duration-200",
+                          isOpen && "rotate-180 opacity-100",
+                        )}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <AnimatePresence>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                          className="absolute left-1/2 top-full z-50 w-[19rem] -translate-x-1/2 pt-2.5"
+                        >
+                          <div className="overflow-hidden rounded-xl border border-border-strong/70 bg-card p-2 shadow-editorial">
+                            <div className="border-b border-border/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-saffron">
+                              {item.label}
+                            </div>
+                            <ul className="mt-1 space-y-0.5">
+                              {item.children.map((child) => {
+                                const Icon = ICON_MAP[child.icon];
+                                return (
+                                  <li key={child.label}>
+                                    <a
+                                      href={child.href}
+                                      download={
+                                        child.href.endsWith(".pdf")
+                                          ? "SVM-Agra-School-Prospectus.pdf"
+                                          : undefined
+                                      }
+                                      onClick={() => setOpenGroup(null)}
+                                      className="group/item flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface"
+                                    >
+                                      <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-md bg-saffron-soft/80 text-maroon transition-colors group-hover/item:bg-maroon group-hover/item:text-white">
+                                        <Icon className="h-4 w-4" aria-hidden="true" />
+                                      </span>
+                                      <span className="min-w-0">
+                                        <span className="block text-[13px] font-semibold text-ink transition-colors group-hover/item:text-maroon">
+                                          {child.label}
+                                        </span>
+                                        <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
+                                          {child.description}
+                                        </span>
+                                      </span>
+                                    </a>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
             </nav>
 
             {/* Desktop CTA */}
@@ -150,10 +311,10 @@ export function SiteHeader() {
               <a
                 href="#contact"
                 className={cn(
-                  "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-[12.5px] font-semibold tracking-wide transition-all duration-300 xl:px-5 xl:py-2.5 xl:text-[13px]",
+                  "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-[12.5px] font-semibold tracking-wide transition-all duration-300 xl:text-[13px]",
                   scrolled
-                    ? "bg-maroon text-white hover:bg-maroon-deep hover:shadow-card"
-                    : "bg-[#E6B87A] text-[#221411] hover:bg-[#F0C88F]",
+                    ? "bg-maroon text-white shadow-soft hover:-translate-y-0.5 hover:bg-maroon-deep hover:shadow-card"
+                    : "bg-[#E6B87A] text-[#221411] hover:-translate-y-0.5 hover:bg-[#F0C88F]",
                 )}
               >
                 Enquire Now
@@ -181,7 +342,7 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* Mobile Slide-Over Drawer */}
+      {/* Mobile Slide-Over Drawer with Accordion Groups */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -202,14 +363,18 @@ export function SiteHeader() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-y-0 right-0 z-[120] flex w-full max-w-xs flex-col bg-background shadow-2xl lg:hidden"
+              className="fixed inset-y-0 right-0 z-[120] flex h-dvh w-full max-w-xs flex-col bg-background shadow-2xl lg:hidden"
             >
-              <div className="flex items-center justify-between border-b border-border px-5 py-4">
+              <div className="flex shrink-0 items-center justify-between border-b border-border px-5 py-4">
                 <div className="flex items-center gap-2.5">
                   <img
                     src={SCHOOL.logo}
                     alt="SVM emblem"
-                    className="h-11 w-auto shrink-0 object-contain"
+                    width={30}
+                    height={44}
+                    loading="eager"
+                    decoding="sync"
+                    className="h-11 w-[30px] shrink-0 object-contain"
                   />
                   <div className="leading-tight">
                     <p className="font-display text-lg font-semibold text-maroon-deep">
@@ -230,23 +395,38 @@ export function SiteHeader() {
                 </button>
               </div>
 
-              <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-5 py-6">
-                {NAV_LINKS.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="border-b border-border/60 py-3 font-display text-xl font-medium text-foreground transition-colors hover:text-maroon"
-                  >
-                    {link.label}
-                  </a>
-                ))}
+              <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-4 py-5">
+                {NAV_MENU.map((item) => {
+                  if (item.kind === "link") {
+                    return (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="border-b border-border/60 px-2 py-3 font-display text-xl font-medium text-foreground transition-colors hover:text-maroon"
+                      >
+                        {item.label}
+                      </a>
+                    );
+                  }
+                  return (
+                    <MobileNavGroup
+                      key={item.label}
+                      item={item}
+                      onNavigate={() => setMobileOpen(false)}
+                    />
+                  );
+                })}
+
+              </nav>
+
+              <div className="shrink-0 space-y-2 border-t border-border bg-background px-4 pt-3 pb-3">
                 <a
                   href={SCHOOL.loginHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
-                  className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-maroon hover:text-maroon"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-maroon hover:text-maroon"
                 >
                   <LogIn className="h-4 w-4 text-maroon" aria-hidden="true" />
                   <span>Login</span>
@@ -254,13 +434,13 @@ export function SiteHeader() {
                 <a
                   href="#contact"
                   onClick={() => setMobileOpen(false)}
-                  className="mt-2 inline-flex items-center justify-center rounded-full bg-maroon px-5 py-3 text-sm font-semibold text-white"
+                  className="inline-flex w-full items-center justify-center rounded-full bg-maroon px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-maroon-deep"
                 >
                   Enquire for Admission
                 </a>
-              </nav>
+              </div>
 
-              <div className="border-t border-border bg-surface px-5 py-4 text-xs text-muted-foreground space-y-1.5">
+              <div className="shrink-0 border-t border-border bg-surface px-5 py-3.5 text-xs text-muted-foreground space-y-1">
                 <p className="font-semibold text-foreground tabular-nums">
                   CBSE No. {SCHOOL.affiliationNo} · Code {SCHOOL.schoolCode}
                 </p>
@@ -274,5 +454,72 @@ export function SiteHeader() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+function MobileNavGroup({
+  item,
+  onNavigate,
+}: {
+  item: Extract<NavMenuItem, { kind: "group" }>;
+  onNavigate: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="border-b border-border/60">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between px-2 py-3 text-left font-display text-xl font-medium text-foreground transition-colors hover:text-maroon"
+      >
+        <span>{item.label}</span>
+        <ChevronDown
+          className={cn("h-4 w-4 text-saffron transition-transform duration-200", open && "rotate-180")}
+          aria-hidden="true"
+        />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.ul
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden pb-2"
+          >
+            {item.children.map((child) => {
+              const Icon = ICON_MAP[child.icon];
+              return (
+                <li key={child.label}>
+                  <a
+                    href={child.href}
+                    download={
+                      child.href.endsWith(".pdf")
+                        ? "SVM-Agra-School-Prospectus.pdf"
+                        : undefined
+                    }
+                    onClick={onNavigate}
+                    className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-sm transition-colors hover:bg-surface"
+                  >
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-saffron-soft text-maroon">
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold text-foreground">{child.label}</span>
+                      <span className="block text-[11px] text-muted-foreground">
+                        {child.description}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

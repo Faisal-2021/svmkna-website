@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { GALLERY_ITEMS, type GalleryCategory } from "@/data/school";
-import { EditorialHeading, Eyebrow } from "@/components/MotionPrimitives";
+import { Eyebrow, Reveal } from "@/components/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES: GalleryCategory[] = [
@@ -64,11 +64,12 @@ export function GallerySection() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <Eyebrow>Campus Life Gallery</Eyebrow>
-            <EditorialHeading
-              as="h2"
-              text="Glimpses of life at SVM, Kamla Nagar"
-              className="mt-4 font-display text-4xl font-semibold leading-[1.07] text-ink sm:text-5xl"
-            />
+            <Reveal delay={0.05}>
+              <h2 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.1rem)] font-semibold leading-[1.09] text-ink">
+                Glimpses of life at{" "}
+                <span className="italic text-gradient-gold">SVM, Kamla Nagar</span>
+              </h2>
+            </Reveal>
           </div>
 
           <div

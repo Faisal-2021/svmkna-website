@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, ShieldCheck } from "lucide-react";
 import { FACILITY_CHAPTERS, SAFETY_PILLARS } from "@/data/school";
-import { EditorialHeading, Eyebrow, Reveal } from "@/components/MotionPrimitives";
+import { Eyebrow, Reveal } from "@/components/MotionPrimitives";
 import { WarmAurora } from "@/components/ui/effects";
 import { cn } from "@/lib/utils";
 
@@ -30,11 +30,12 @@ export function CampusFacilities() {
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Eyebrow light>Campus &amp; Facilities</Eyebrow>
-            <EditorialHeading
-              as="h2"
-              text="Designed for discovery, discipline, and creative growth."
-              className="mt-4 font-display text-4xl font-semibold leading-[1.06] text-white sm:text-5xl"
-            />
+            <Reveal delay={0.05}>
+              <h2 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.1rem)] font-semibold leading-[1.09] text-white">
+                Designed for discovery, discipline, and{" "}
+                <span className="italic text-gradient-gold-light">creative growth.</span>
+              </h2>
+            </Reveal>
           </div>
           <p className="text-[0.95rem] leading-[1.75] text-[#E6D7C3]/78 lg:col-span-5">
             Spread across 8,541 sq. mtr. in Kamla Nagar, Agra, the campus unites modern science

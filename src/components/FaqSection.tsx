@@ -4,24 +4,25 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import { FAQS, SCHOOL } from "@/data/school";
-import { EditorialHeading, Eyebrow, Reveal } from "@/components/MotionPrimitives";
+import { Eyebrow, Reveal } from "@/components/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
 export function FaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="border-t border-border bg-surface py-20 sm:py-24 lg:py-28">
+    <section id="faq" className="bg-background py-20 sm:py-24 lg:py-28">
       <div className="editorial-container">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Sticky Editorial Intro */}
           <div className="lg:col-span-4">
             <Eyebrow>Frequently Asked</Eyebrow>
-            <EditorialHeading
-              as="h2"
-              text="Questions parents often ask"
-              className="mt-4 font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] text-ink"
-            />
+            <Reveal delay={0.05}>
+              <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,2.9rem)] font-semibold leading-[1.1] text-ink">
+                Questions parents{" "}
+                <span className="italic text-gradient-gold">often ask</span>
+              </h2>
+            </Reveal>
             <p className="mt-4 text-sm leading-[1.75] text-muted-foreground">
               Key verified facts regarding CBSE affiliation, facilities, transport safety, and how
               to request official school documents. For anything else, contact the office at{" "}

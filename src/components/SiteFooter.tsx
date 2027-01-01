@@ -69,8 +69,8 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href="#disclosure" className="transition-colors hover:text-white">
-                  Mandatory Disclosure
+                <a href="#faq" className="transition-colors hover:text-white">
+                  Frequently Asked
                 </a>
               </li>
               <li>

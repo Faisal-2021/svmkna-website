@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Quote } from "lucide-react";
 import { LEADERS, LEADERSHIP_MESSAGES } from "@/data/school";
-import { EditorialHeading, Eyebrow, Reveal } from "@/components/MotionPrimitives";
+import { Eyebrow, Reveal } from "@/components/MotionPrimitives";
 import { SpotlightCard } from "@/components/ui/effects";
 import { cn } from "@/lib/utils";
 
@@ -20,11 +20,12 @@ export function LeadershipSection() {
         <div className="grid items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Eyebrow>School Management</Eyebrow>
-            <EditorialHeading
-              as="h2"
-              text="Our visionary leadership"
-              className="mt-4 font-display text-4xl font-semibold leading-[1.06] text-ink sm:text-5xl"
-            />
+            <Reveal delay={0.05}>
+              <h2 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.15rem)] font-semibold leading-[1.09] text-ink">
+                Our visionary{" "}
+                <span className="italic text-gradient-gold">leadership</span>
+              </h2>
+            </Reveal>
           </div>
           <p className="text-[0.95rem] leading-[1.75] text-muted-foreground lg:col-span-5">
             Guided by dedicated trustees and academic stewards committed to Indian culture,
