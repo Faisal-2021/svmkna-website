@@ -12,7 +12,7 @@ export function SiteFooter() {
               <img
                 src={SCHOOL.logo}
                 alt="Saraswati Vidya Mandir Vidya Bharati emblem"
-                className="h-14 w-14 shrink-0 rounded-full object-contain drop-shadow-sm"
+                className="h-16 w-auto shrink-0 object-contain drop-shadow-sm"
               />
               <div>
                 <p className="font-display text-2xl font-semibold text-white leading-tight">

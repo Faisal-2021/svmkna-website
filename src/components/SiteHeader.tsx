@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "motion/react";
-import { Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { LogIn, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { NAV_LINKS, SCHOOL } from "@/data/school";
 import { ScrollProgress } from "@/components/ui/effects";
 import { cn } from "@/lib/utils";
@@ -67,10 +67,20 @@ export function SiteHeader() {
               </a>
               <a
                 href={SCHOOL.emailHref}
-                className="hidden items-center gap-1.5 transition-colors hover:text-[#E6B87A] lg:inline-flex"
+                className="hidden items-center gap-1.5 transition-colors hover:text-[#E6B87A] xl:inline-flex"
               >
                 <Mail className="h-3 w-3 text-[#E6B87A]" aria-hidden="true" />
                 <span>{SCHOOL.email}</span>
+              </a>
+              <span className="h-3 w-px shrink-0 bg-white/15" aria-hidden="true" />
+              <a
+                href={SCHOOL.loginHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-[#E6B87A] transition-colors hover:text-white"
+              >
+                <LogIn className="h-3 w-3" aria-hidden="true" />
+                <span>Login</span>
               </a>
             </div>
           </div>
@@ -91,7 +101,7 @@ export function SiteHeader() {
               <img
                 src={SCHOOL.logo}
                 alt="Saraswati Vidya Mandir Vidya Bharati emblem"
-                className="h-10 w-10 shrink-0 rounded-full object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11 xl:h-12 xl:w-12"
+                className="h-11 w-auto shrink-0 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-12 xl:h-13"
               />
               <div className="min-w-0 leading-tight">
                 <span
@@ -199,7 +209,7 @@ export function SiteHeader() {
                   <img
                     src={SCHOOL.logo}
                     alt="SVM emblem"
-                    className="h-10 w-10 shrink-0 rounded-full object-contain"
+                    className="h-11 w-auto shrink-0 object-contain"
                   />
                   <div className="leading-tight">
                     <p className="font-display text-lg font-semibold text-maroon-deep">
@@ -232,9 +242,19 @@ export function SiteHeader() {
                   </a>
                 ))}
                 <a
+                  href={SCHOOL.loginHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-maroon hover:text-maroon"
+                >
+                  <LogIn className="h-4 w-4 text-maroon" aria-hidden="true" />
+                  <span>Login</span>
+                </a>
+                <a
                   href="#contact"
                   onClick={() => setMobileOpen(false)}
-                  className="mt-5 inline-flex items-center justify-center rounded-full bg-maroon px-5 py-3 text-sm font-semibold text-white"
+                  className="mt-2 inline-flex items-center justify-center rounded-full bg-maroon px-5 py-3 text-sm font-semibold text-white"
                 >
                   Enquire for Admission
                 </a>

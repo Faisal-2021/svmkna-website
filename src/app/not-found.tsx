@@ -8,7 +8,7 @@ export default function NotFound() {
       <img
         src={SCHOOL.logo}
         alt="Saraswati Vidya Mandir emblem"
-        className="h-20 w-20 rounded-full object-contain drop-shadow-sm"
+        className="h-24 w-auto object-contain drop-shadow-sm"
       />
       <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-saffron">
         Page Not Found · 404

@@ -133,7 +133,7 @@ export function HeroSection() {
                 <img
                   src={SCHOOL.logo}
                   alt="Vidya Bharati emblem"
-                  className="h-12 w-12 shrink-0 rounded-full object-contain drop-shadow-sm xl:h-14 xl:w-14"
+                  className="h-14 w-auto shrink-0 object-contain drop-shadow-sm xl:h-16"
                 />
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E6B87A]">

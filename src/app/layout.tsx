@@ -8,7 +8,7 @@ const schoolJsonLd = {
   "@type": "School",
   name: SCHOOL.name,
   url: SCHOOL.websiteUrl,
-  logo: "https://svmkna.in/logo.png",
+  logo: "https://svmkna.in/images/brand/svm-logo.png",
   image: "https://svmkna.in/images/opt/hero-campus.jpg",
   telephone: SCHOOL.phone,
   email: SCHOOL.email,
@@ -57,8 +57,8 @@ export const metadata: Metadata = {
     "Vidya Bharati",
   ],
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: "/images/brand/svm-logo.png",
+    apple: "/images/brand/svm-logo.png",
   },
   openGraph: {
     type: "website",

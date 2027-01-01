@@ -15,8 +15,9 @@ export const SCHOOL = {
   whatsappHref: "https://wa.me/917466995311",
   email: "svmknagra@yahoo.in",
   emailHref: "mailto:svmknagra@yahoo.in",
+  loginHref: "https://avp.schoolaxis.in/login",
   websiteUrl: "https://svmkna.in/",
-  logo: "/logo.png",
+  logo: "/images/brand/svm-logo.png",
   heroImage: "/images/opt/hero-campus.jpg",
   mapsEmbedUrl:
     "https://maps.google.com/maps?q=Saraswati%20Vidya%20Mandir%20Senior%20Secondary%20School%20D-1%20Kamla%20Nagar%20Agra%20282004&t=&z=15&ie=UTF8&iwloc=&output=embed",
