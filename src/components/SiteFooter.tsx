@@ -1,7 +1,25 @@
+"use client";
+
+import type { MouseEvent } from "react";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { NAV_LINKS, SCHOOL } from "@/data/school";
+import { usePreviewModal } from "@/components/PreviewModal";
+
+const QUICK_LINKS = [
+  { label: "Announcements", href: "#notices" },
+  { label: "Official Downloads", href: "#notices" },
+  { label: "Frequently Asked", href: "#faq" },
+  { label: "Admission Enquiry", href: "#contact" },
+] as const;
 
 export function SiteFooter() {
+  const { openPreview } = usePreviewModal();
+
+  const handlePageLink = (e: MouseEvent<HTMLAnchorElement>, label: string) => {
+    e.preventDefault();
+    openPreview(label);
+  };
+
   return (
     <footer className="bg-[#16110F] text-[#EFE3D2]/82">
       <div className="editorial-container py-16 lg:py-20">
@@ -40,9 +58,10 @@ export function SiteFooter() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {NAV_LINKS.map((link) => (
-                <li key={link.href}>
+                <li key={link.label}>
                   <a
                     href={link.href}
+                    onClick={(e) => handlePageLink(e, link.label)}
                     className="transition-colors hover:text-white"
                   >
                     {link.label}
@@ -58,26 +77,17 @@ export function SiteFooter() {
               Quick Links
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <a href="#notices" className="transition-colors hover:text-white">
-                  Announcements
-                </a>
-              </li>
-              <li>
-                <a href="#notices" className="transition-colors hover:text-white">
-                  Official Downloads
-                </a>
-              </li>
-              <li>
-                <a href="#faq" className="transition-colors hover:text-white">
-                  Frequently Asked
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="transition-colors hover:text-white">
-                  Admission Enquiry
-                </a>
-              </li>
+              {QUICK_LINKS.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => handlePageLink(e, link.label)}
+                    className="transition-colors hover:text-white"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

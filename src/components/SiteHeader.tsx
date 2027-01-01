@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { NAV_MENU, SCHOOL, type NavDropdownChild, type NavMenuItem } from "@/data/school";
 import { ScrollProgress } from "@/components/ui/effects";
+import { usePreviewModal } from "@/components/PreviewModal";
 import { cn } from "@/lib/utils";
 
 const ICON_MAP: Record<NavDropdownChild["icon"], typeof School> = {
@@ -45,6 +46,7 @@ export function SiteHeader() {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const closeTimerRef = useRef<number | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const { openPreview } = usePreviewModal();
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -202,11 +204,18 @@ export function SiteHeader() {
             >
               {NAV_MENU.map((item) => {
                 if (item.kind === "link") {
+                  const isHome = item.label === "Home";
                   return (
                     <a
                       key={item.label}
                       href={item.href}
-                      onClick={() => setOpenGroup(null)}
+                      onClick={(e) => {
+                        setOpenGroup(null);
+                        if (!isHome) {
+                          e.preventDefault();
+                          openPreview(item.label);
+                        }
+                      }}
                       className={cn(
                         "whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium tracking-wide transition-colors xl:px-3.5",
                         scrolled
@@ -273,12 +282,11 @@ export function SiteHeader() {
                                   <li key={child.label}>
                                     <a
                                       href={child.href}
-                                      download={
-                                        child.href.endsWith(".pdf")
-                                          ? "SVM-Agra-School-Prospectus.pdf"
-                                          : undefined
-                                      }
-                                      onClick={() => setOpenGroup(null)}
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        setOpenGroup(null);
+                                        openPreview(child.label);
+                                      }}
                                       className="group/item flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface"
                                     >
                                       <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-md bg-saffron-soft/80 text-maroon transition-colors group-hover/item:bg-maroon group-hover/item:text-white">
@@ -398,11 +406,18 @@ export function SiteHeader() {
               <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-4 py-5">
                 {NAV_MENU.map((item) => {
                   if (item.kind === "link") {
+                    const isHome = item.label === "Home";
                     return (
                       <a
                         key={item.label}
                         href={item.href}
-                        onClick={() => setMobileOpen(false)}
+                        onClick={(e) => {
+                          setMobileOpen(false);
+                          if (!isHome) {
+                            e.preventDefault();
+                            openPreview(item.label);
+                          }
+                        }}
                         className="border-b border-border/60 px-2 py-3 font-display text-xl font-medium text-foreground transition-colors hover:text-maroon"
                       >
                         {item.label}
@@ -413,7 +428,10 @@ export function SiteHeader() {
                     <MobileNavGroup
                       key={item.label}
                       item={item}
-                      onNavigate={() => setMobileOpen(false)}
+                      onSelect={(label) => {
+                        setMobileOpen(false);
+                        openPreview(label);
+                      }}
                     />
                   );
                 })}
@@ -459,10 +477,10 @@ export function SiteHeader() {
 
 function MobileNavGroup({
   item,
-  onNavigate,
+  onSelect,
 }: {
   item: Extract<NavMenuItem, { kind: "group" }>;
-  onNavigate: () => void;
+  onSelect: (label: string) => void;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -496,12 +514,10 @@ function MobileNavGroup({
                 <li key={child.label}>
                   <a
                     href={child.href}
-                    download={
-                      child.href.endsWith(".pdf")
-                        ? "SVM-Agra-School-Prospectus.pdf"
-                        : undefined
-                    }
-                    onClick={onNavigate}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelect(child.label);
+                    }}
                     className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-sm transition-colors hover:bg-surface"
                   >
                     <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-saffron-soft text-maroon">
